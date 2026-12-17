@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ff6b9d" />
+  <title>မင်းကို မေးစရာလေးရှိတယ် 💗</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap');
+
+    :root {
+      --pink: #ff5f9e;
+      --deep-pink: #ec3f82;
+      --soft-pink: #fff0f6;
+      --ink: #4b2738;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 10% 15%, #ffd6e6 0 8%, transparent 24%),
+        radial-gradient(circle at 90% 85%, #ffe1ee 0 7%, transparent 25%),
+        linear-gradient(135deg, #fff9fb, #ffe9f2);
+    }
+
+    .hearts { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+    .heart {
+      position: absolute;
+      color: rgba(255, 95, 158, .35);
+      font-size: 22px;
+      animation: float 8s linear infinite;
+    }
+    .heart:nth-child(1) { left: 8%; animation-delay: 0s; }
+    .heart:nth-child(2) { left: 22%; animation-delay: 2s; font-size: 32px; }
+    .heart:nth-child(3) { left: 72%; animation-delay: 1s; }
+    .heart:nth-child(4) { left: 88%; animation-delay: 4s; font-size: 30px; }
+    .heart:nth-child(5) { left: 50%; animation-delay: 5s; }
+
+    @keyframes float {
+      0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+      15% { opacity: 1; }
+      100% { transform: translateY(-15vh) rotate(360deg); opacity: 0; }
+    }
+
+    .card {
+      position: relative;
+      width: min(92vw, 570px);
+      min-height: 475px;
+      padding: 42px 28px 34px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 30px;
+      background: rgba(255,255,255,.78);
+      box-shadow: 0 24px 70px rgba(183, 57, 104, .18), inset 0 1px 0 #fff;
+      backdrop-filter: blur(12px);
+      animation: appear .8s ease both;
+    }
+
+    @keyframes appear { from { opacity: 0; transform: translateY(20px) scale(.97); } to { opacity: 1; transform: none; } }
+
+    .badge {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 99px;
+      color: var(--deep-pink);
+      background: var(--soft-pink);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .big-heart { margin: 18px 0 4px; font-size: 70px; line-height: 1; filter: drop-shadow(0 8px 10px rgba(255, 95, 158, .22)); animation: beat 1.2s ease-in-out infinite; }
+    @keyframes beat { 50% { transform: scale(1.1); } }
+
+    h1 { margin: 12px 0 9px; color: #3f2130; font-size: clamp(24px, 5vw, 34px); line-height: 1.45; }
+    p { margin: 0 auto; max-width: 430px; color: #825367; font-size: 16px; line-height: 2; }
+
+    .buttons { position: relative; display: flex; justify-content: center; align-items: center; gap: 15px; min-height: 105px; margin-top: 18px; }
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 25px;
+      color: white;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .25s ease, opacity .25s ease, box-shadow .25s ease;
+    }
+    #yesBtn { background: linear-gradient(135deg, var(--pink), var(--deep-pink)); box-shadow: 0 10px 20px rgba(236, 63, 130, .25); }
+    #yesBtn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 14px 25px rgba(236, 63, 130, .32); }
+    #noBtn { color: #bc6988; background: #ffe3ee; box-shadow: 0 7px 16px rgba(200, 96, 137, .12); }
+    #noBtn:hover { transform: translateY(-2px); }
+
+    #result { display: none; margin-top: 15px; padding: 14px 16px; border-radius: 18px; color: #ad3168; background: #fff0f6; font-weight: 600; line-height: 1.9; }
+    .small-note { margin-top: 12px; color: #b58b9a; font-size: 12px; }
+    .shake { animation: shake .35s ease; }
+    @keyframes shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-4px); } }
+
+    @media (max-width: 430px) {
+      .card { min-height: 460px; padding: 32px 19px 25px; }
+      .buttons { gap: 10px; }
+      button { padding: 12px 19px; font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" aria-hidden="true">
+    <span class="heart">♡</span><span class="heart">♥</span><span class="heart">♡</span><span class="heart">♥</span><span class="heart">♡</span>
+  </div>
+
+  <main class="card" id="card">
+    <div class="badge">မေးခွန်းလေးတစ်ခုရှိတယ် 💌</div>
+    <div class="big-heart">💗</div>
+    <h1>မင်းက ကိုယ့်ကို ချစ်လား?</h1>
+    <p>ရိုးရိုးသားသားနဲ့ ဖြေပေးနော်…<br />ကိုယ်ကတော့ မင်းကို အရမ်းချစ်တယ်။</p>
+
+    <div class="buttons">
+      <button id="yesBtn" type="button">ချစ်တယ် 💕</button>
+      <button id="noBtn" type="button">မချစ်ဘူး 🙈</button>
+    </div>
+
+    <div id="result" role="status"></div>
+    <div class="small-note">အဖြေကို သေချာစဉ်းစားပြီး ရွေးပါနော် 😚</div>
+  </main>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const result = document.getElementById('result');
+    const card = document.getElementById('card');
+    let noClicks = 0;
+
+    noBtn.addEventListener('click', () => {
+      noClicks++;
+      const scale = Math.max(0.18, 1 - noClicks * 0.16);
+      noBtn.style.transform = `scale(${scale})`;
+      noBtn.style.opacity = String(Math.max(0.35, 1 - noClicks * 0.12));
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+
+      const messages = [
+        'ဟယ်… သေချာပြန်စဉ်းစားပါဦးနော် 🥺',
+        'မင်းနှိပ်လေလေ ခလုတ်က သေးသွားလေလေပဲ 😳',
+        '“ချစ်တယ်” ကို ရွေးရင် ပိုလွယ်တယ်နော် 💗',
+        'မချစ်ဘူးဆိုတာက ပျောက်တော့မယ်… 🙈'
+      ];
+      result.textContent = messages[Math.min(noClicks - 1, messages.length - 1)];
+      result.style.display = 'block';
+
+      if (noClicks >= 5) {
+        noBtn.style.display = 'none';
+        result.textContent = 'မချစ်ဘူးဆိုတဲ့ ခလုတ်လေး ပျောက်သွားပြီနော်… ချစ်တယ်ကိုပဲ ရွေးလိုက်တော့ 💕';
+      }
+    });
+
+    yesBtn.addEventListener('click', () => {
+      document.querySelector('.big-heart').textContent = '💖';
+      document.querySelector('h1').textContent = 'ဝမ်းသာလိုက်တာ! 💞';
+      document.querySelector('p').innerHTML = 'မင်းက “ချစ်တယ်” လို့ပြောလိုက်တာနဲ့<br />ကိုယ့်ရဲ့တစ်နေ့လုံး လှပသွားပြီ။';
+      result.textContent = 'ကိုယ်လည်း မင်းကို အမြဲတမ်း ချစ်နေမယ်နော် 💗';
+      result.style.display = 'block';
+      yesBtn.textContent = 'ချစ်တယ်ဆိုတာ သိပြီ 💕';
+      yesBtn.disabled = true;
+      yesBtn.style.cursor = 'default';
+      yesBtn.style.transform = 'scale(1.04)';
+    });
+  </script>
+</body>
+</html>
